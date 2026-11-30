@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Petty Store | UML Diagrams</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background:#f3f5f8; color:#1f2a37; margin:0; }
+  header { background:#1f2a37; color:#fff; padding:1.5rem 2rem; }
+  header h1 { margin:0; font-size:1.6rem; } header p { margin:.3rem 0 0; color:#b8c2cf; }
+  main { max-width:1100px; margin:1.5rem auto; padding:0 1rem; }
+  section { background:#fff; border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:1.5rem; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  h2 { margin-top:0; } .note { color:#566; font-size:.95rem; }
+  .mermaid { text-align:center; overflow-x:auto; }
+</style>
+</head>
+<body>
+<header><h1>Petty Store — UML Diagrams</h1><p>Online pet shop: browse dogs and supplies, cart, reviews, contact. Hotline 19838 · info@aast.com</p></header>
+<main>
+
+<section>
+<h2>1. Use Case Diagram</h2>
+<p class="note">Actors and what they can do in the system.</p>
+<pre class="mermaid">
+flowchart LR
+  C([Customer])
+  S([Support Team])
+  subgraph SYS[Petty Store Website]
+    direction TB
+    U1((Browse dogs))
+    U2((View dog details<br/>and price))
+    U3((Add dog to cart))
+    U4((View cart))
+    U5((Purchase dog))
+    U6((Browse supplies))
+    U7((Shop supply<br/>on partner site))
+    U8((Rate our service))
+    U9((Read customer reviews))
+    U10((Send contact message))
+    U11((View contact info<br/>and FAQ))
+    U12((Call hotline 19838))
+  end
+  C --- U1 & U3 & U4 & U5 & U6 & U8 & U9 & U10 & U11
+  U1 -. include .-> U2
+  U7 -. extend .-> U6
+  U5 -. include .-> U12
+  U3 -. extend .-> U1
+  U4 -. extend .-> U3
+  C --- U7
+  S --- U10
+  S --- U12
+  S --- U8
+</pre>
+</section>
+
+<section>
+<h2>2. Sequence Diagram</h2>
+<p class="note">Browsing dogs, adding to the cart, and purchasing.</p>
+<pre class="mermaid">
+sequenceDiagram
+  actor Customer
+  participant Browser as pets.html
+  participant JS as pets.js
+  participant Cart as Cart (array)
+  participant NF as 404.html (checkout notice)
+  Customer->>Browser: Open Dogs page
+  Browser->>JS: Load script
+  JS->>JS: Build a card for each dog (name, details, EGP price)
+  JS-->>Browser: Render dog cards
+  Customer->>Browser: Click "Add To Cart"
+  Browser->>JS: addToCartClicked(index)
+  JS->>Cart: push(dog)
+  JS->>Browser: Update cart counter and show toast
+  Customer->>Browser: Open cart icon
+  Browser-->>Customer: Cart modal with selected dogs
+  Customer->>Browser: Click "Purchase"
+  Browser->>NF: Redirect
+  NF-->>Customer: "Checkout coming soon, call 19838"
+  Customer->>Customer: Calls hotline to order
+</pre>
+</section>
+
+<section>
+<h2>3. Activity Diagram</h2>
+<p class="note">Typical customer journey through the site.</p>
+<pre class="mermaid">
+flowchart TD
+  A((Start)) --> B[Open home page]
+  B --> C{What does the<br/>customer want?}
+  C -->|Dogs| D[Browse dog cards]
+  C -->|Supplies| E[Browse supplies]
+  C -->|Reviews| F[Read reviews]
+  C -->|About| G[View contact info and FAQ]
+  D --> H{Like a dog?}
+  H -->|Add to cart| I[Cart counter updates]
+  I --> J{Ready to buy?}
+  J -->|No| D
+  J -->|Yes| K[Click Purchase]
+  H -->|Purchase now| K
+  K --> L[See checkout notice]
+  L --> M[Call hotline 19838]
+  M --> Z((End))
+  H -->|No| C
+  E --> N[Click Shop Now]
+  N --> Z
+  F --> O{Rate the service?}
+  O -->|Yes| P[Enter rating 1 to 5]
+  P --> Q[System shows thank-you reply]
+  Q --> Z
+  O -->|No| Z
+  G --> R{Send a message?}
+  R -->|Yes| S[Fill and submit contact form]
+  S --> T[Confirmation shown]
+  T --> Z
+  R -->|No| Z
+</pre>
+</section>
+
+<section>
+<h2>4. Class Diagram</h2>
+<p class="note">Main data objects used by the site.</p>
+<pre class="mermaid">
+classDiagram
+  class Store {
+    +String name
+    +String hotline
+    +String email
+    +String website
+  }
+  class Customer {
+    +String name
+    +String email
+    +addToCart(Dog)
+    +viewCart()
+    +submitReview(int)
+    +sendMessage(ContactMessage)
+  }
+  class Dog {
+    +String name
+    +String img
+    +String height
+    +String weight
+    +String lifeExpectancy
+    +String group
+    +String price
+  }
+  class Supply {
+    +String title
+    +String img
+    +String text
+    +String price
+    +String link
+  }
+  class Cart {
+    +List~Dog~ items
+    +add(Dog)
+    +count() int
+  }
+  class Review {
+    +int rating
+    +String reply
+    +respond() String
+  }
+  class ContactMessage {
+    +String name
+    +String email
+    +String subject
+    +String message
+  }
+  Store "1" o-- "*" Dog : sells
+  Store "1" o-- "*" Supply : sells
+  Customer "1" --> "1" Cart : owns
+  Cart "1" o-- "*" Dog : contains
+  Customer "1" --> "*" Review : writes
+  Customer "1" --> "*" ContactMessage : sends
+  Store "1" --> "*" ContactMessage : receives
+</pre>
+</section>
+
+<section>
+<h2>5. Misuse Case Diagram</h2>
+<p class="note">Red = misuse cases by the attacker. Green = security responses that mitigate them.</p>
+<pre class="mermaid">
+flowchart LR
+  C([Customer])
+  A([Attacker / Spammer])
+  subgraph SYS[Petty Store Website]
+    direction TB
+    U1((Send contact message))
+    U2((Rate our service))
+    U3((Add dog to cart))
+    U4((Purchase dog))
+    M1((Spam contact form)):::mis
+    M2((Submit fake or<br/>abusive ratings)):::mis
+    M3((Inject script<br/>XSS in inputs)):::mis
+    M4((Tamper with cart<br/>or prices in browser)):::mis
+    M5((Fake order<br/>with stolen details)):::mis
+    S1((Validate and sanitize<br/>input)):::sec
+    S2((Limit submissions<br/>and add CAPTCHA)):::sec
+    S3((Verify price and cart<br/>on the server)):::sec
+    S4((Confirm order by<br/>phone via hotline)):::sec
+  end
+  C --- U1 & U2 & U3 & U4
+  A --- M1 & M2 & M3 & M4 & M5
+  M1 -. threatens .-> U1
+  M2 -. threatens .-> U2
+  M3 -. threatens .-> U1
+  M4 -. threatens .-> U3
+  M5 -. threatens .-> U4
+  S2 -. mitigates .-> M1
+  S2 -. mitigates .-> M2
+  S1 -. mitigates .-> M3
+  S3 -. mitigates .-> M4
+  S4 -. mitigates .-> M5
+  classDef mis fill:#fde2e2,stroke:#c0392b,color:#7b1d13;
+  classDef sec fill:#dff5e3,stroke:#2e8b57,color:#14532d;
+</pre>
+</section>
+
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "default", flowchart: { htmlLabels: true } });
+</script>
+</body>
+</html>
