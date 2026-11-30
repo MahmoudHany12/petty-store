@@ -21,6 +21,7 @@
     />
     <link rel="stylesheet" href="./about.css" />
     <title>Pet Store | About</title>
+      <link rel="stylesheet" href="site.css" />
   </head>
   <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
@@ -49,12 +50,27 @@
               <a class="nav-link" href="./supplies.html">Supplies</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="./moreinfo.html">Reviews</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="./about.html">About</a>
             </li>
           </ul>
         </div>
       </div>
     </nav>
+    <div class="container">
+      <div class="about-intro">
+        <h2>About AST Pet Store</h2>
+        <p class="mb-0">
+          AST Pet Store is a friendly online pet shop for dog lovers. We
+          connect families with healthy, well-cared-for dogs and supply
+          everything they need, from quality food and treats to beds, bowls and
+          leashes. Have a question? Fill in the form below or contact us using
+          the details on the right.
+        </p>
+      </div>
+    </div>
     <section class="ftco-section">
       <div class="container">
         <div class="row justify-content-center">
@@ -146,11 +162,7 @@
                                   data-bs-parent="#accordionFlushExample"
                                 >
                                   <div class="accordion-body">
-                                    Lorem ipsum, dolor sit amet consectetur
-                                    adipisicing elit. Dolore, assumenda
-                                    consequuntur. Aliquid consequatur, debitis
-                                    tempore deserunt placeat eligendi corrupti
-                                    facere!
+                                    We sell healthy dogs and quality pet supplies online, including food, treats, beds, bowls and accessories, and we support every customer after the sale.
                                   </div>
                                 </div>
                               </div>
@@ -173,10 +185,7 @@
                                   data-bs-parent="#accordionFlushExample"
                                 >
                                   <div class="accordion-body">
-                                    Lorem ipsum dolor sit amet consectetur
-                                    adipisicing elit. Hic nesciunt veniam
-                                    veritatis facere a numquam tenetur iste.
-                                    Eius, blanditiis asperiores!
+                                    We are an online-first store. Everything you see on this site can be ordered from home, and our team is reachable by phone on 19838.
                                   </div>
                                 </div>
                               </div>
@@ -199,10 +208,7 @@
                                   data-bs-parent="#accordionFlushExample"
                                 >
                                   <div class="accordion-body">
-                                    Lorem ipsum dolor sit amet consectetur
-                                    adipisicing elit. Sint officiis ab eos
-                                    aperiam dolore, officia magnam amet porro
-                                    sunt cumque.
+                                    Delivery charges depend on your location and order size. Call 19838 or email info@ast.com and we will give you an exact quote.
                                   </div>
                                 </div>
                               </div>
@@ -224,8 +230,7 @@
                       </div>
                       <div class="text pl-3">
                         <p>
-                          <span>Address:</span> Lorem ipsum dolor sit amet
-                          consectetur.
+                          <span>Address:</span> AST Pet Store, Main Branch
                         </p>
                       </div>
                     </div>
@@ -238,7 +243,7 @@
                       <div class="text pl-3">
                         <p>
                           <span>Phone:</span>
-                          <a href="tel://1234567920">+ 1235 2355 98</a>
+                          <a href="tel:19838">19838</a>
                         </p>
                       </div>
                     </div>
@@ -251,9 +256,7 @@
                       <div class="text pl-3">
                         <p>
                           <span>Email:</span>
-                          <a href="mailto:info@yoursite.com"
-                            >info@yoursite.com</a
-                          >
+                          <a href="mailto:info@ast.com">info@ast.com</a>
                         </p>
                       </div>
                     </div>
@@ -264,7 +267,7 @@
                         <span class="fa fa-globe"></span>
                       </div>
                       <div class="text pl-3">
-                        <p><span>Website</span> <a href="#">yoursite.com</a></p>
+                        <p><span>Website:</span> <a href="https://ast.com">ast.com</a></p>
                       </div>
                     </div>
                   </div>
@@ -275,6 +278,31 @@
         </div>
       </div>
     </section>
+        <footer class="site-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <h5>AST Pet Store</h5>
+            <p>Healthy, happy dogs and quality supplies, delivered with care.</p>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h5>Quick links</h5>
+            <a href="./index.html">Home</a><br />
+            <a href="./pets.html">Dogs</a><br />
+            <a href="./supplies.html">Supplies</a><br />
+            <a href="./moreinfo.html">Reviews</a><br />
+            <a href="./about.html">About &amp; Contact</a>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h5>Contact</h5>
+            Phone: <a href="tel:19838">19838</a><br />
+            Email: <a href="mailto:info@ast.com">info@ast.com</a><br />
+            Web: <a href="https://ast.com">ast.com</a>
+          </div>
+        </div>
+        <div class="copy">&copy; 2026 AST Pet Store. All rights reserved.</div>
+      </div>
+    </footer>
     <script
       src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
       integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
@@ -285,6 +313,13 @@
       integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
       crossorigin="anonymous"
     ></script>
+    <script>
+      document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("form-message-success").style.display = "block";
+        this.reset();
+      });
+    </script>
     <script src="./navbar.js"></script>
   </body>
 </html>

@@ -1,0 +1,66 @@
+/* Shared styles added for the AST Pet Store refresh */
+html, body { min-height: 100%; }
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+.navbar .nav-link { font-weight: 500; }
+.navbar-brand { font-family: "Bungee", sans-serif; font-size: 1.3rem; margin: 0; }
+
+/* Page heading banner */
+.page-head {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+.page-head h2 { font-weight: 700; margin-bottom: .35rem; }
+.page-head p { margin: 0; color: #555; }
+
+/* Footer */
+.site-footer {
+  background: #1f2a37;
+  color: #cfd6df;
+  margin-top: 3rem;
+  padding: 2rem 0 1rem;
+  font-size: .95rem;
+}
+.site-footer h5 { color: #fff; font-weight: 700; }
+.site-footer a { color: #8cc4ff; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer .copy { border-top: 1px solid #364150; margin-top: 1.25rem; padding-top: .9rem; text-align: center; font-size: .85rem; color: #98a3b1; }
+
+/* Home */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 70px;
+  background: linear-gradient(90deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,.15) 70%);
+  color: #fff;
+}
+.hero h1 { font-family: "Bungee", sans-serif; font-size: clamp(2rem, 5vw, 3.6rem); }
+.hero p { font-size: 1.2rem; max-width: 34rem; }
+.section-block { background: #f8f9fa; padding: 3.5rem 0; }
+.section-block.alt { background: #fff; }
+.section-block h2 { font-weight: 700; margin-bottom: 1.75rem; text-align: center; }
+.feature-card { border: 0; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.08); height: 100%; text-align: center; padding: 1.5rem 1.25rem; }
+.feature-card .emoji { font-size: 2.4rem; }
+.mini-card img { height: 190px; object-fit: cover; border-radius: 14px 14px 0 0; }
+.mini-card { border: 0; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.1); overflow: hidden; height: 100%; }
+
+/* Reviews */
+.review-card { background: #fff; border-radius: 14px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,.1); height: 100%; }
+.review-card img.stars { height: 24px; }
+.rating-box { background: rgba(255,255,255,.95); border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,.1); }
+#systemResponse { margin: .9rem 0 0; font-weight: 600; color: #0d6efd; }
+
+/* About */
+.about-intro { background: rgba(255,255,255,.95); border-radius: 14px; padding: 1.75rem 2rem; margin: 6rem auto 0; max-width: 62rem; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+.about-intro h2 { font-weight: 700; }
+#form-message-success { display: none; color: #198754; font-weight: 600; }
+.ftco-section { padding-top: 2rem !important; }
+
+/* 404 */
+.notfound { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 6rem 1rem 2rem; }
+.notfound .box { background: rgba(255,255,255,.95); border-radius: 16px; padding: 2.5rem; max-width: 36rem; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.notfound h1 { font-family: "Bungee", sans-serif; font-size: 3.5rem; color: #0d6efd; }

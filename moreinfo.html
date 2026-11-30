@@ -1,65 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body{
-            body{
-                background-image: url(bg.jpg);
-            }
-        }
-
-    </style>
-</head>
-<body class="background">  
-    
-    <div>
-        <button class="button" onclick="document.location='index.html'">Home</button><br>
-        <button class="button" onclick="document.location='pets.html'">Dogs</button> <br>
-        
-
-    </div>   
-    
-    <div>
-        <!--This is the Review system-->
-        <!--The below tag is used to get userInput-->
-        <input type="number" placeholder="Rate our services between 1 to 5" max="5" min="1" id="review1" ><br>
-        <p class="review1p">Provide us with a review to make our services better <br></p>
-        <!--On clicking on the button the function rating present in script.js is run-->
-        <button class="review1b" onclick="rating()" >Submit</button> <br>
-        <!--The below paragraph outputs the reply to the input using JavaScript.-->
-        <p id="systemResponse" ></p>
-    </div>  
-    
-    <div>
-        <!--This is the First Comment-->
-        <h3 id="comment1name">Levi Ackerman (27 M): </h3>
-        <h3 id="comment1rating">Rating:</h3>
-        <img src="white.png" alt="" id="comment1background">
-        <p id="comment1para">Loved the service. It was really good and the delivery was Swift. <br> Loved the idea of online shopping of Pet supplies and Pets! <br> Will buy in future too! Great Service!</p>
-        <img src="5star.png" alt="" id="comment1star">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="site.css" />
+    <title>Pet Store | Reviews</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+      <div class="container">
+        <h1 class="navbar-brand">Reviews</h1>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="./pets.html">Dogs</a></li>
+            <li class="nav-item"><a class="nav-link" href="./supplies.html">Supplies</a></li>
+            <li class="nav-item"><a class="nav-link" href="./moreinfo.html">Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="./about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container" style="margin-top: 6rem">
+      <div class="page-head"><h2>Customer reviews</h2><p>See what our customers say, and tell us how we did.</p></div>
+      <div class="rating-box mb-4">
+        <h5>Rate our service</h5>
+        <p class="text-muted">Provide us with a review to make our services better.</p>
+        <div class="d-flex gap-2 flex-wrap">
+          <input type="number" class="form-control" style="max-width: 18rem" placeholder="Rate us from 1 to 5" max="5" min="1" id="review1" />
+          <button class="btn btn-primary" onclick="rating()">Submit</button>
+        </div>
+        <p id="systemResponse"></p>
+      </div>
+      <div class="row g-4 mb-4">
+        <div class="col-md-6"><div class="review-card"><h5>Levi Ackerman (27, M)</h5><img class="stars" src="5star.png" alt="rating" /><p class="mt-2 mb-0">Loved the service. It was really good and the delivery was swift. Loved the idea of online shopping for pet supplies and pets. Will buy in future too! Great service!</p></div></div>
+        <div class="col-md-6"><div class="review-card"><h5>Hannah Langford (21, F)</h5><img class="stars" src="4star.png" alt="rating" /><p class="mt-2 mb-0">Good service and nice customer support, though limited to chat only. Would love to see more advanced customer care.</p></div></div>
+      </div>
+      <div class="rating-box">
+        <h4>Why buy from us?</h4>
+        <div class="row text-center mt-3">
+          <div class="col-md-4"><div class="fs-1">💰</div><h6>Best prices</h6></div>
+          <div class="col-md-4"><div class="fs-1">⭐</div><h6>Best service</h6></div>
+          <div class="col-md-4"><div class="fs-1">🚚</div><h6>Swift delivery</h6></div>
+        </div>
+      </div>
     </div>
-
-    <div>
-        <!--This is the Second Comment-->
-        <img src="white.png" alt="" id="comment2background">
-        <h3 id="comment2name">Hannah Langford (21 F) :</h3>
-        <h3 id="comment2rating">Rating:</h3>
-        <p id="comment2para"> Good service, Nice customer support but limited to chat only. <br> Would love to see customer care more advanced.</p>
-        <img src="4star.png" alt="" id="comment2star">
-    </div>
-
-    <div>
-        <!--This is the 'Why Us?'' Section-->
-        <h2 id="infositeh2">Why Buy From Us?</h2> 
-        <p id="infositep"> Best Prices! <br> Best Service! <br> Swift Delivery! <br></p>
-        
-    </div>
-      
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <h5>AST Pet Store</h5>
+            <p>Healthy, happy dogs and quality supplies, delivered with care.</p>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h5>Quick links</h5>
+            <a href="./index.html">Home</a><br />
+            <a href="./pets.html">Dogs</a><br />
+            <a href="./supplies.html">Supplies</a><br />
+            <a href="./moreinfo.html">Reviews</a><br />
+            <a href="./about.html">About &amp; Contact</a>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h5>Contact</h5>
+            Phone: <a href="tel:19838">19838</a><br />
+            Email: <a href="mailto:info@ast.com">info@ast.com</a><br />
+            Web: <a href="https://ast.com">ast.com</a>
+          </div>
+        </div>
+        <div class="copy">&copy; 2026 AST Pet Store. All rights reserved.</div>
+      </div>
+    </footer>
     <script src="script.js"></script>
-
-</body>
+    <script src="./navbar.js"></script>
+  </body>
 </html>

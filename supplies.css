@@ -1,6 +1,10 @@
 body{
     background: url('./bg3.jpg') fixed;
+    background-size: cover;
 }
 .card{
     margin-bottom: 1rem;
 }
+
+.supply-img { height: 260px; object-fit: contain; background: #fff; padding: .5rem; }
+.card-body { text-align: left; }
