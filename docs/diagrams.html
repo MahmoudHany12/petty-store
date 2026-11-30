@@ -23,33 +23,40 @@
 <p class="note">Actors and what they can do in the system.</p>
 <pre class="mermaid">
 flowchart LR
-  C([Customer])
-  S([Support Team])
+  C[[Customer]]
+  S[[Support Team]]
   subgraph SYS[Petty Store Website]
     direction TB
-    U1((Browse dogs))
-    U2((View dog details<br/>and price))
-    U3((Add dog to cart))
-    U4((View cart))
-    U5((Purchase dog))
-    U6((Browse supplies))
-    U7((Shop supply<br/>on partner site))
-    U8((Rate our service))
-    U9((Read customer reviews))
-    U10((Send contact message))
-    U11((View contact info<br/>and FAQ))
-    U12((Call hotline 19838))
+    U1([Browse dogs])
+    U2([View dog details and price])
+    U3([Add dog to cart])
+    U4([View cart])
+    U5([Purchase dog])
+    U12([Call hotline 19838])
+    U6([Browse supplies])
+    U7([Shop supply on partner site])
+    U8([Rate our service])
+    U9([Read customer reviews])
+    U10([Send contact message])
+    U11([View contact info and FAQ])
   end
-  C --- U1 & U3 & U4 & U5 & U6 & U8 & U9 & U10 & U11
+  C --- U1
+  C --- U3
+  C --- U4
+  C --- U5
+  C --- U6
+  C --- U8
+  C --- U9
+  C --- U10
+  C --- U11
   U1 -. include .-> U2
-  U7 -. extend .-> U6
-  U5 -. include .-> U12
   U3 -. extend .-> U1
   U4 -. extend .-> U3
-  C --- U7
-  S --- U10
-  S --- U12
-  S --- U8
+  U5 -. include .-> U12
+  U7 -. extend .-> U6
+  U10 --- S
+  U8 --- S
+  U12 --- S
 </pre>
 </section>
 
@@ -182,36 +189,40 @@ classDiagram
 <p class="note">Red = misuse cases by the attacker. Green = security responses that mitigate them.</p>
 <pre class="mermaid">
 flowchart LR
-  C([Customer])
-  A([Attacker / Spammer])
-  subgraph SYS[Petty Store Website]
-    direction TB
-    U1((Send contact message))
-    U2((Rate our service))
-    U3((Add dog to cart))
-    U4((Purchase dog))
-    M1((Spam contact form)):::mis
-    M2((Submit fake or<br/>abusive ratings)):::mis
-    M3((Inject script<br/>XSS in inputs)):::mis
-    M4((Tamper with cart<br/>or prices in browser)):::mis
-    M5((Fake order<br/>with stolen details)):::mis
-    S1((Validate and sanitize<br/>input)):::sec
-    S2((Limit submissions<br/>and add CAPTCHA)):::sec
-    S3((Verify price and cart<br/>on the server)):::sec
-    S4((Confirm order by<br/>phone via hotline)):::sec
-  end
-  C --- U1 & U2 & U3 & U4
-  A --- M1 & M2 & M3 & M4 & M5
+  A[[Attacker / Spammer]]
+  M1([Spam contact form]):::mis
+  M2([Submit fake or abusive ratings]):::mis
+  M3([Inject script XSS in inputs]):::mis
+  M4([Tamper with cart or prices in browser]):::mis
+  M5([Fake order with stolen details]):::mis
+  U1([Send contact message])
+  U2([Rate our service])
+  U3([Add dog to cart])
+  U4([Purchase dog])
+  S1([Limit submissions and add CAPTCHA]):::sec
+  S2([Validate and sanitize input]):::sec
+  S3([Verify price and cart on the server]):::sec
+  S4([Confirm order by phone via hotline]):::sec
+  C[[Customer]]
+  A --- M1
+  A --- M2
+  A --- M3
+  A --- M4
+  A --- M5
   M1 -. threatens .-> U1
-  M2 -. threatens .-> U2
   M3 -. threatens .-> U1
+  M2 -. threatens .-> U2
   M4 -. threatens .-> U3
   M5 -. threatens .-> U4
-  S2 -. mitigates .-> M1
-  S2 -. mitigates .-> M2
-  S1 -. mitigates .-> M3
-  S3 -. mitigates .-> M4
-  S4 -. mitigates .-> M5
+  M1 -. mitigated by .-> S1
+  M2 -. mitigated by .-> S1
+  M3 -. mitigated by .-> S2
+  M4 -. mitigated by .-> S3
+  M5 -. mitigated by .-> S4
+  U1 --- C
+  U2 --- C
+  U3 --- C
+  U4 --- C
   classDef mis fill:#fde2e2,stroke:#c0392b,color:#7b1d13;
   classDef sec fill:#dff5e3,stroke:#2e8b57,color:#14532d;
 </pre>
@@ -220,7 +231,7 @@ flowchart LR
 </main>
 <script type="module">
   import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
-  mermaid.initialize({ startOnLoad: true, theme: "default", flowchart: { htmlLabels: true } });
+  mermaid.initialize({ startOnLoad: true, theme: "default", htmlLabels: false, flowchart: { htmlLabels: false }, class: { htmlLabels: false } });
 </script>
 </body>
 </html>
