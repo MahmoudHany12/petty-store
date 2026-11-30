@@ -9,7 +9,7 @@ let buff1 = [
     weight: " 50 pounds (male), 40 pounds (female)",
     lifeExpectancy: "8-10 years",
     group: " Non-Sporting Group",
-    price: "57999/-",
+    price: "EGP 33,000",
   },
   {
     name: "German Shepherd",
@@ -18,7 +18,7 @@ let buff1 = [
     weight: " 65-90 pounds (male), 50-70 pounds(female)",
     lifeExpectancy: "7-10 years",
     group: " Herding Group",
-    price: "49999/-",
+    price: "EGP 28,500",
   },
   {
     name: "Golden Retriever",
@@ -27,7 +27,7 @@ let buff1 = [
     weight: " 58-63 pounds (male), 55-60 pounds(female)",
     lifeExpectancy: "10-12 years",
     group: " Sporting Group",
-    price: "59999/-",
+    price: "EGP 34,000",
   },
   {
     name: "Beagle",
@@ -36,7 +36,7 @@ let buff1 = [
     weight: " 25-33 pounds (male), 22-25 pounds(female)",
     lifeExpectancy: "12-15 years",
     group: " Hound Group",
-    price: "39999/-",
+    price: "EGP 23,000",
   },
 ];
 buff1.forEach((ele) => {
@@ -87,7 +87,7 @@ let cart = [
     weight: " 50 pounds (male), 40 pounds (female)",
     lifeExpectancy: "8-10 years",
     group: " Non-Sporting Group",
-    price: "57999/-",
+    price: "EGP 33,000",
   },
 ];
 
